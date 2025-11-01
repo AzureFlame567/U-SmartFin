@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Revolusi Keuangan Digital</title>
+
+    <!-- Font + Chart.js -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="theme-dark">
+    <!-- HEADER (consistent) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand" aria-hidden="false">
+          <div class="logo">USF</div>
+          <div class="brand-text">
+            <div class="brand-title">U-SmartFin</div>
+            <div class="brand-sub">
+              Digitalisasi Keuangan • Statistik • Konsultasi Finansial
+            </div>
+          </div>
+        </div>
+
+        <nav id="top-nav" class="top-nav" aria-hidden="true"></nav>
+
+        <div class="header-actions">
+          <button id="btn-signin" class="btn ghost">Masuk</button>
+        </div>
+      </div>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      />
+    </header>
+
+    <main id="app" class="app">
+      <!-- HOMEPAGE -->
+      <section id="page-home" class="page page-active" aria-label="Homepage">
+        <div class="hero container">
+          <div class="hero-left">
+            <h1>Bawa UMKM Anda ke Era <span class="accent">Digital</span></h1>
+            <p class="lead">
+              Ubah catatan buku menjadi laporan otomatis, buka peluang investor,
+              dan dapatkan konsultasi AI praktis.
+            </p>
+            <div class="cta-row">
+              <button id="home-signin" class="btn primary">Masuk</button>
+              <a href="#features" class="btn outline tombolBaru">Lihat Fitur</a>
+            </div>
+
+            <ul class="feature-summary">
+              <li>
+                <strong>Pencatatan Otomatis</strong
+                ><span> Input cepat</span>
+              </li>
+              <li>
+                <strong>Dashboard Statistik</strong
+                ><span> Insight untuk investor</span>
+              </li>
+              <li>
+                <strong>Konsultan Finansial</strong
+                ><span>
+                  Membantu memberikan konsultansi mengenai penjualan Anda
+                  berbasis AI</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-right">
+            <figure class="hero-card">
+              <img
+                src="../img/WhatsApp Image 2025-11-01 at 23.04.00.jpeg"
+                alt="fintech hero"
+                style="width: 400px; height: auto; border-radius: 12px"
+              />
+              <figcaption class="hero-badge">
+                Digitalisasi keuangan — buat pembukuan dalam hitungan menit
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <section id="features" class="features container">
+          <h2>Fitur</h2>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div
+                class="img"
+                style="
+                  background-image: url('../img/WhatsApp\ Image\ 2025-11-01\ at\ 22.59.28.jpeg');
+                "
+              ></div>
+              <h3>Digitalisasi Keuangan</h3>
+              <p>Catat pemasukan & pengeluaran secara digital</p>
+            </article>
+
+            <article class="feature-card">
+              <div
+                class="img"
+                style="
+                  background-image: url('../img/WhatsApp\ Image\ 2025-11-01\ at\ 23.01.27.jpeg');
+                "
+              ></div>
+              <h3>Statistik</h3>
+              <p>
+                Menganalisis keuangan Anda berdasarkan statistik
+                pemasukan-pengurangan
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div
+                class="img placeholder"
+                style="
+                  background-image: url('../img/WhatsApp\ Image\ 2025-11-01\ at\ 17.53.17.jpeg');
+                "
+              ></div>
+              <h3>Konsultan Finansial</h3>
+              <p>
+                Memberikan konsultansi mengenai penjualan Anda berbasis
+                teknologi Kecerdasan Buatan
+              </p>
+            </article>
+           
+        </section>
+      </section>
+
+      <!-- LOGIN PAGE (terpisah dari register) -->
+      <section
+        id="page-login"
+        class="page"
+        aria-label="Login page"
+        aria-hidden="true"
+      >
+        <div class="auth container">
+          <div class="auth-card">
+            <h2>Masuk</h2>
+            <p class="muted">Anda sebagai?</p>
+
+            <div class="role-row" id="role-row">
+              <label class="role-pill"
+                ><input type="radio" name="roleChoice" value="umkm" /> Pelaku
+                UMKM</label
+              >
+              <label class="role-pill"
+                ><input type="radio" name="roleChoice" value="investor" />
+                Investor</label
+              >
+            </div>
+
+            <form id="login-form" class="login-form" autocomplete="on">
+              <div id="login-fields" class="login-fields"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Masuk</button>
+                <button type="button" id="login-back" class="btn ghost">
+                  Kembali
+                </button>
+              </div>
+            </form>
+
+            <div class="mt8">
+              <span class="small muted">Belum punya akun?</span>
+              <button id="goto-register" class="btn outline">Daftar</button>
+            </div>
+          </div>
+
+          <aside class="auth-preview">
+            <img
+              src="../img/WhatsApp Image 2025-11-01 at 23.07.12.jpeg"
+              alt="preview"
+            />
+          </aside>
+        </div>
+      </section>
+
+      <!-- REGISTER PAGE (separate) -->
+      <section
+        id="page-register"
+        class="page"
+        aria-label="Register page"
+        aria-hidden="true"
+      >
+        <div class="auth container">
+          <div class="auth-card">
+            <h2>Daftar Akun Baru</h2>
+            <p class="muted">Mohon isi data Anda untuk membuat akun baru</p>
+
+            <div class="role-row" id="role-row-register">
+              <label class="role-pill"
+                ><input type="radio" name="regRole" value="umkm" /> Pelaku
+                UMKM</label
+              >
+              <label class="role-pill"
+                ><input type="radio" name="regRole" value="investor" />
+                Investor</label
+              >
+            </div>
+
+            <form id="register-form" class="login-form" autocomplete="on">
+              <div id="register-fields" class="login-fields">
+                <!-- inserted dynamically -->
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Buat Akun</button>
+                <button type="button" id="register-back" class="btn ghost">
+                  Kembali
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="auth-preview">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+              alt="preview"
+            />
+          </aside>
+        </div>
+      </section>
+
+      <!-- DASHBOARD UMKM -->
+      <section
+        id="page-umkm"
+        class="page dashboard-page"
+        aria-label="UMKM dashboard"
+        aria-hidden="true"
+      >
+        <div class="dashboard-layout container">
+          <aside class="sidebar" id="umkm-sidebar">
+            <div class="sidebar-head">
+              <div class="logo-sm">USF</div>
+              <div class="sidebar-title">Dashboard UMKM</div>
+            </div>
+
+            <nav class="menu">
+              <button class="menu-item active" data-tab="umkm-katalog">
+                📦 Katalog
+              </button>
+              <button class="menu-item" data-tab="umkm-grafik">
+                📊 Grafik Penjualan
+              </button>
+              <button class="menu-item" data-tab="umkm-keuangan">
+                🧾 Catatan Keuangan
+              </button>
+              <button class="menu-item" data-tab="umkm-konsul">
+                🤖 Konsultan Finansial
+              </button>
+            </nav>
+
+            <div class="sidebar-foot">
+              <div class="small muted">Signed in as</div>
+              <div id="umkm-user" class="muted bold">Pelaku UMKM</div>
+              <button id="umkm-logout" class="btn ghost">Keluar</button>
+            </div>
+          </aside>
+
+          <main class="dashboard-main">
+            <!-- UMKM panels -->
+            <section id="umkm-katalog" class="tab-panel tab-visible">
+              <div class="panel-head">
+                <h3>Katalog Produk</h3>
+                <div class="panel-actions">
+                  <button id="umkm-add" class="btn outline">
+                    Tambah Produk
+                  </button>
+                </div>
+              </div>
+              <div id="umkm-catalog" class="catalog-grid"></div>
+            </section>
+
+            <section id="umkm-grafik" class="tab-panel">
+              <div class="panel-head">
+                <h3>Grafik Penjualan</h3>
+                <select id="umkm-range" class="select-inline">
+                  <option>6 Bulan</option>
+                  <option>12 Bulan</option>
+                </select>
+              </div>
+              <div class="chart-wrap"><canvas id="umkmChart"></canvas></div>
+            </section>
+
+            <section id="umkm-keuangan" class="tab-panel">
+              <h3>Catatan Keuangan</h3>
+              <div id="fin-list" class="fin-list"></div>
+              <form id="fin-form" class="fin-form">
+                <input name="desc" placeholder="Deskripsi" required />
+                <select name="type">
+                  <option value="income">Pemasukan</option>
+                  <option value="expense">Pengeluaran</option>
+                </select>
+                <input
+                  name="amount"
+                  placeholder="Harga"
+                  inputmode="numeric"
+                  required
+                />
+                <button class="btn primary">Tambah</button>
+              </form>
+            </section>
+
+            <section id="umkm-konsul" class="tab-panel">
+              <h3>Konsultan Finansial</h3>
+              <div id="umkm-chat" class="chat-box"></div>
+              <div class="chat-input">
+                <input
+                  id="umkm-chat-input"
+                  placeholder="Tanya: Gimana strategi ningkatin penjualan?"
+                />
+                <button id="umkm-chat-send" class="btn primary">Kirim</button>
+              </div>
+            </section>
+          </main>
+        </div>
+      </section>
+
+      <!-- DASHBOARD INVESTOR -->
+      <section
+        id="page-investor"
+        class="page dashboard-page"
+        aria-label="Investor dashboard"
+        aria-hidden="true"
+      >
+        <div class="dashboard-layout container">
+          <aside class="sidebar" id="inv-sidebar">
+            <div class="sidebar-head">
+              <div class="logo-sm">USF</div>
+              <div class="sidebar-title">Investor</div>
+            </div>
+
+            <nav class="menu">
+              <button class="menu-item active" data-tab="inv-katalog">
+                📋 Katalog Jenis
+              </button>
+              <button class="menu-item" data-tab="inv-statistik">
+                📈 Statistik
+              </button>
+              <button class="menu-item" data-tab="inv-laporan">
+                📑 Laporan
+              </button>
+              <button class="menu-item" data-tab="inv-konsul">
+                🤖 Konsultan Finansial
+              </button>
+            </nav>
+
+            <div class="sidebar-foot">
+              <div class="small muted">Signed in as</div>
+              <div id="inv-user" class="muted bold">Investor</div>
+              <button id="inv-logout" class="btn ghost">Keluar</button>
+            </div>
+          </aside>
+
+          <main class="dashboard-main">
+            <section id="inv-katalog" class="tab-panel tab-visible">
+              <div class="panel-head">
+                <h3>Katalog Jenis UMKM</h3>
+                <div class="panel-actions">
+                  <select id="inv-type" class="select-inline">
+                    <option value="">Semua jenis</option>
+                  </select>
+                  <button id="inv-filter" class="btn outline">Filter</button>
+                </div>
+              </div>
+              <div id="inv-list" class="catalog-grid"></div>
+            </section>
+
+            <section id="inv-statistik" class="tab-panel">
+              <div class="panel-head">
+                <h3>Statistik Peluang</h3>
+                <select id="inv-range" class="select-inline">
+                  <option>Per Kategori</option>
+                </select>
+              </div>
+              <div class="chart-wrap"><canvas id="invChart"></canvas></div>
+            </section>
+
+            <section id="inv-laporan" class="tab-panel">
+              <h3>Laporan & Analisis</h3>
+              <div id="inv-report"></div>
+            </section>
+
+            <section id="inv-konsul" class="tab-panel">
+              <h3>Konsultan Finansial (Investor)</h3>
+              <div id="inv-chat" class="chat-box"></div>
+              <div class="chat-input">
+                <input
+                  id="inv-chat-input"
+                  placeholder="Tanya: peluang di sektor kuliner?"
+                />
+                <button id="inv-chat-send" class="btn primary">Kirim</button>
+              </div>
+            </section>
+          </main>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container" style="text-align: center; padding: 20px">
+        <p>Ikuti kami:</p>
+        <a
+          href="https://www.instagram.com/username"
+          target="_blank"
+          style="margin: 0 10px"
+        >
+          <i
+            class="fab fa-instagram"
+            style="font-size: 24px; color: #e1306c"
+          ></i>
+        </a>
+        <a
+          href="https://www.facebook.com/username"
+          target="_blank"
+          style="margin: 0 10px"
+        >
+          <i
+            class="fab fa-facebook"
+            style="font-size: 24px; color: #1877f2"
+          ></i>
+        </a>
+        <a
+          href="https://www.tiktok.com/@username"
+          target="_blank"
+          style="margin: 0 10px"
+        >
+          <i class="fab fa-tiktok" style="font-size: 24px; color: black"></i>
+        </a>
+        <p style="margin-top: 10px">U-SmartFin.id</p>
+        <footer class="site-footer">
+          <div class="container small muted">
+            ©️ <span id="year"></span> | U-smartFin
+          </div>
+        </footer>
+      </div>
+    </footer>
+  </body>
+</html>
